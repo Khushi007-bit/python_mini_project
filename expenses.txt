@@ -1,0 +1,2 @@
+{'Description': 'movie', 'Category': 'Entertainment', 'Amount': 200.0, 'Date': '8-9-2007'}
+{'Description': 'dinner', 'Category': 'Food', 'Amount': 700.0, 'Date': '8-9-2007'}

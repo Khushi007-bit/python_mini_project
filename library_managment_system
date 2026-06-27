@@ -1,0 +1,114 @@
+
+# ===== Library Management System =====
+
+books = {}
+
+# Show Menu
+def show_menu():
+    print("\n===== Library Management System =====")
+    print("1. Add Book")
+    print("2. Issue Book")
+    print("3. Return Book")
+    print("4. Search Book")
+    print("5. View Catalog")
+    print("6. Exit")
+
+# Add Book
+def add_book():
+    isbn = input("Enter ISBN: ")
+    title = input("Enter Book Title: ")
+    author = input("Enter Author Name: ")
+
+    books[isbn] = {
+        "title": title,
+        "author": author,
+        "available": True,
+        "borrower": None,
+        "issue_date": None
+    }
+
+    print("Book Added Successfully")
+
+# Issue Book
+def issue_book():
+    isbn = input("Enter ISBN: ")
+
+    if isbn in books:
+        if books[isbn]["available"]:
+
+            borrower = input("Enter Borrower Name: ")
+            issue_date = input("Enter Issue Date (DD/MM/YYYY): ")
+
+            books[isbn]["available"] = False
+            books[isbn]["borrower"] = borrower
+            books[isbn]["issue_date"] = issue_date
+
+            print("Book Issued Successfully")
+
+        else:
+            print("Book Already Issued")
+    else:
+        print("Book Not Found")
+
+# Return Book
+def return_book():
+    isbn = input("Enter ISBN: ")
+
+    if isbn in books:
+        books[isbn]["available"] = True
+        books[isbn]["borrower"] = None
+        books[isbn]["issue_date"] = None
+
+        print("Book Returned Successfully")
+    else:
+        print("Book Not Found")
+
+# Search Book
+def search_book():
+    title = input("Enter Book Title: ").lower()
+
+    for isbn, data in books.items():
+        if title in data["title"].lower():
+            print("\nISBN:", isbn)
+            print("Title:", data["title"])
+            print("Author:", data["author"])
+
+# View Catalog
+def view_catalog():
+    print("\n===== Book Catalog =====")
+
+    for isbn, data in books.items():
+        print("\nISBN:", isbn)
+        print("Title:", data["title"])
+        print("Author:", data["author"])
+        print("Available:", data["available"])
+        print("Borrower:", data["borrower"])
+        print("Issue Date:", data["issue_date"])
+
+# Main Program
+while True:
+    show_menu()
+
+    ch = int(input("Enter Choice: "))
+
+    if ch == 1:
+        add_book()
+
+    elif ch == 2:
+        issue_book()
+
+    elif ch == 3:
+        return_book()
+
+    elif ch == 4:
+        search_book()
+
+    elif ch == 5:
+        view_catalog()
+
+    elif ch == 6:
+        print("Program Ended")
+        break
+
+    else:
+        print("Invalid Choice")
